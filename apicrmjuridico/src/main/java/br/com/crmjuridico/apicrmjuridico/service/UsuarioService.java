@@ -10,4 +10,6 @@ public interface UsuarioService {
     public UsuarioResponseDTO createUsuario(UsuarioRequestDTO dto);
 
     List<UsuarioResponseDTO> listarUsuarios();
+
+    UsuarioResponseDTO listarUsuarioPorId(Long id);
 }

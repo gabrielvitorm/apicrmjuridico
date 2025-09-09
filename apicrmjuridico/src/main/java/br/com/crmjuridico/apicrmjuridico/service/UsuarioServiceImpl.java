@@ -7,7 +7,9 @@ import br.com.crmjuridico.apicrmjuridico.mappers.UsuarioMapper;
 import br.com.crmjuridico.apicrmjuridico.model.Usuario;
 import br.com.crmjuridico.apicrmjuridico.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -32,5 +34,14 @@ public class UsuarioServiceImpl implements UsuarioService{
         return usuarioRepository.findAll().stream()
                 .map(usuarioMapper::toDTO)
                 .toList();
+    }
+
+    @Override
+    public UsuarioResponseDTO listarUsuarioPorId(Long id) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Usuário não encontrado!"));
+
+        return usuarioMapper.toDTO(usuario);
     }
 }
