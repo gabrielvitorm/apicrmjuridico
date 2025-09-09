@@ -31,4 +31,12 @@ public class UsuarioController {
     public ResponseEntity<UsuarioResponseDTO> listarUsuarioPorId(@PathVariable Long id){
         return ResponseEntity.ok(usuarioService.listarUsuarioPorId(id));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDTO> atualizarUsuario(
+            @PathVariable Long id,
+            @Valid @RequestBody UsuarioRequestDTO dto
+    ){
+        return ResponseEntity.ok(usuarioService.atualizarUsuario(id, dto));
+    }
 }
