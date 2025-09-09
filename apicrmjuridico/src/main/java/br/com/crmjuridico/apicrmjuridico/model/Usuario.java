@@ -1,6 +1,7 @@
 package br.com.crmjuridico.apicrmjuridico.model;
 
 import br.com.crmjuridico.apicrmjuridico.enums.Role;
+import br.com.crmjuridico.apicrmjuridico.enums.StatusContaEnum;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -34,6 +35,10 @@ public class Usuario {
     @Column(name = "role")
     @Enumerated(EnumType.STRING)
     private Role role;
+
+    @Column(name = "status_conta")
+    @Enumerated(EnumType.STRING)
+    private StatusContaEnum statusContaEnum;
 
     @CreationTimestamp
     @Column(name = "create_in")
