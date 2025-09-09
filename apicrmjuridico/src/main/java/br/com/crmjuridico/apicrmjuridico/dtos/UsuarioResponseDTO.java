@@ -1,4 +1,13 @@
 package br.com.crmjuridico.apicrmjuridico.dtos;
 
-public record UsuarioResponseDTO() {
+import br.com.crmjuridico.apicrmjuridico.enums.Role;
+import br.com.crmjuridico.apicrmjuridico.enums.StatusContaEnum;
+
+public record UsuarioResponseDTO(
+        Long id,
+        String nome,
+        String email,
+        Role role,
+        StatusContaEnum statusConta
+) {
 }
