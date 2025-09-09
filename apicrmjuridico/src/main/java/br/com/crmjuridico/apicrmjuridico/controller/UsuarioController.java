@@ -26,4 +26,9 @@ public class UsuarioController {
     public ResponseEntity<List<UsuarioResponseDTO>> listarUsuarios(){
         return ResponseEntity.ok(usuarioService.listarUsuarios());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioResponseDTO> listarUsuarioPorId(@PathVariable Long id){
+        return ResponseEntity.ok(usuarioService.listarUsuarioPorId(id));
+    }
 }
