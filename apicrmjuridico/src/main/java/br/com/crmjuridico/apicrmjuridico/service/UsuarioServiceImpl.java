@@ -9,6 +9,8 @@ import br.com.crmjuridico.apicrmjuridico.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UsuarioServiceImpl implements UsuarioService{
@@ -23,5 +25,12 @@ public class UsuarioServiceImpl implements UsuarioService{
         usuario.setStatusContaEnum(StatusContaEnum.ATIVADO);
 
         return usuarioMapper.toDTO(usuarioRepository.save(usuario));
+    }
+
+    @Override
+    public List<UsuarioResponseDTO> listarUsuarios() {
+        return usuarioRepository.findAll().stream()
+                .map(usuarioMapper::toDTO)
+                .toList();
     }
 }
