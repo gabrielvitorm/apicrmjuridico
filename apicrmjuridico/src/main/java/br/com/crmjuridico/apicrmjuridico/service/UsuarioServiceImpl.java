@@ -61,4 +61,15 @@ public class UsuarioServiceImpl implements UsuarioService{
 
         return usuarioMapper.toDTO(usuario);
     }
+
+    @Transactional
+    @Override
+    public void deletarUsuario(Long id) {
+        if (!usuarioRepository.existsById(id)){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                    "Usuário não encontrado");
+        }
+
+        usuarioRepository.deleteById(id);
+    }
 }

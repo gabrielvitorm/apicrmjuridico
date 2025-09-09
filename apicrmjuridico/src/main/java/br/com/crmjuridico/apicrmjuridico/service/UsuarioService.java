@@ -14,4 +14,6 @@ public interface UsuarioService {
     UsuarioResponseDTO listarUsuarioPorId(Long id);
 
     UsuarioResponseDTO atualizarUsuario (Long id, UsuarioRequestDTO dto);
+
+    void deletarUsuario(Long id);
 }
