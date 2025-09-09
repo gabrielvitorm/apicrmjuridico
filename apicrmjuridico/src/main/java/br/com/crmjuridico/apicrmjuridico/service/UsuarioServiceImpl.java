@@ -6,6 +6,7 @@ import br.com.crmjuridico.apicrmjuridico.enums.StatusContaEnum;
 import br.com.crmjuridico.apicrmjuridico.mappers.UsuarioMapper;
 import br.com.crmjuridico.apicrmjuridico.model.Usuario;
 import br.com.crmjuridico.apicrmjuridico.repository.UsuarioRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -45,6 +46,7 @@ public class UsuarioServiceImpl implements UsuarioService{
         return usuarioMapper.toDTO(usuario);
     }
 
+    @Transactional
     @Override
     public UsuarioResponseDTO atualizarUsuario(Long id, UsuarioRequestDTO dto) {
         Usuario usuario = usuarioRepository.findById(id)
