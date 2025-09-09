@@ -44,4 +44,19 @@ public class UsuarioServiceImpl implements UsuarioService{
 
         return usuarioMapper.toDTO(usuario);
     }
+
+    @Override
+    public UsuarioResponseDTO atualizarUsuario(Long id, UsuarioRequestDTO dto) {
+        Usuario usuario = usuarioRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,
+                        "Usuário não encontrado"));
+
+        usuario.setName(dto.name());
+        usuario.setEmail(dto.email());
+        usuario.setPassword(dto.password());
+
+        usuarioRepository.save(usuario);
+
+        return usuarioMapper.toDTO(usuario);
+    }
 }

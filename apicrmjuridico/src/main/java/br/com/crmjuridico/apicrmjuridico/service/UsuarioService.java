@@ -12,4 +12,6 @@ public interface UsuarioService {
     List<UsuarioResponseDTO> listarUsuarios();
 
     UsuarioResponseDTO listarUsuarioPorId(Long id);
+
+    UsuarioResponseDTO atualizarUsuario (Long id, UsuarioRequestDTO dto);
 }
