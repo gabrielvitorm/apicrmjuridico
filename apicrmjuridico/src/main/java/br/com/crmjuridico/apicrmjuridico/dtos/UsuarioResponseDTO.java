@@ -5,7 +5,7 @@ import br.com.crmjuridico.apicrmjuridico.enums.StatusContaEnum;
 
 public record UsuarioResponseDTO(
         Long id,
-        String nome,
+        String name,
         String email,
         Role role,
         StatusContaEnum statusConta
