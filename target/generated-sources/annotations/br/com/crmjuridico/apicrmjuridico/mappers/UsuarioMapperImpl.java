@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-09-08T23:25:38-0300",
+    date = "2025-09-09T14:55:49-0300",
     comments = "version: 1.5.5.Final, compiler: javac, environment: Java 17.0.14 (Amazon.com Inc.)"
 )
 @Component
@@ -39,17 +39,20 @@ public class UsuarioMapperImpl implements UsuarioMapper {
         }
 
         Long id = null;
+        String name = null;
         String email = null;
+        String password = null;
         Role role = null;
 
         id = usuario.getId();
+        name = usuario.getName();
         email = usuario.getEmail();
+        password = usuario.getPassword();
         role = usuario.getRole();
 
-        String nome = null;
         StatusContaEnum statusConta = null;
 
-        UsuarioResponseDTO usuarioResponseDTO = new UsuarioResponseDTO( id, nome, email, role, statusConta );
+        UsuarioResponseDTO usuarioResponseDTO = new UsuarioResponseDTO( id, name, email, password, role, statusConta );
 
         return usuarioResponseDTO;
     }

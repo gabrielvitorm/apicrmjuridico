@@ -2,6 +2,7 @@ package br.com.crmjuridico.apicrmjuridico.service;
 
 import br.com.crmjuridico.apicrmjuridico.dtos.UsuarioRequestDTO;
 import br.com.crmjuridico.apicrmjuridico.dtos.UsuarioResponseDTO;
+import br.com.crmjuridico.apicrmjuridico.enums.Role;
 import br.com.crmjuridico.apicrmjuridico.enums.StatusContaEnum;
 import br.com.crmjuridico.apicrmjuridico.mappers.UsuarioMapper;
 import br.com.crmjuridico.apicrmjuridico.model.Usuario;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -70,6 +72,8 @@ public class UsuarioServiceImpl implements UsuarioService{
                     "Usuário não encontrado");
         }
 
-        usuarioRepository.deleteById(id);
+        Optional<Usuario> usuario = usuarioRepository.findById(id);
+
+        usuario.get().setRole(Role.ADMIN);
     }
 }

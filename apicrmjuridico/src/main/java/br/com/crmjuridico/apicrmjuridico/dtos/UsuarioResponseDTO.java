@@ -7,6 +7,7 @@ public record UsuarioResponseDTO(
         Long id,
         String name,
         String email,
+        String password,
         Role role,
         StatusContaEnum statusConta
 ) {
